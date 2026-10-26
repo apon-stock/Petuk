@@ -1,0 +1,6 @@
+{
+  "name": "Bati Chalan - Soulful Home Meals on Schedule",
+  "description": "Home-cooked meals on a prepaid schedule for students and campus communities. Delicious bowls delivered hot on time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
