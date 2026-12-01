@@ -100,4 +100,6 @@ Available variables:
 
 ## License
 
-No license has been specified for this repository.
+This repository is viewable for inspection only. Using, copying, modifying, distributing, or deploying the Materials requires prior written authorization and may require a paid license. See [LICENSE.md](LICENSE.md) for the full terms and how to apply.
+
+> A license notice states legal terms; it cannot technically prevent copying. GitHub's own service terms and applicable law may also permit certain technical processing or uses.
