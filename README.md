@@ -9,86 +9,53 @@
 - Daily menu and meal information
 - Campus hub and waitlist sections
 - “How it works,” testimonials, and FAQ sections
-- Forgot-password flow
+- Floating AI-powered chat helper for menu Q&A and basic conversations
+- Confirm-before-queue demo meal requests
 - Responsive interface built with React and Tailwind CSS
 
 ## Tech Stack
 
-- React 19
-- TypeScript
+- React 19 and TypeScript
 - Vite
 - Tailwind CSS 4
-- Lucide React
-- Motion
-- Express
+- FastAPI Python assistant API
+- Gemini API for optional assistant responses
 
 ## Getting Started
 
-### Prerequisites
+### Web app
 
-- Node.js 18 or newer
-- npm
-
-### Installation
+Prerequisites: Node.js and npm.
 
 ```bash
-git clone https://github.com/apon-stock/petuk.git
-cd petuk
 npm install
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-The development server runs on `http://localhost:3000`.
+The Vite development server runs on `http://localhost:3000`.
 
-### Production Build
+### Python assistant API
 
-```bash
-npm run build
-npm run preview
-```
-
-### Lint / Type Check
+Prerequisites: Python 3.10 or newer.
 
 ```bash
-npm run lint
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -r assistant/requirements.txt
+uvicorn assistant.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-## Environment Variables
+The chat widget connects to `http://localhost:8000` by default. Set `VITE_CHAT_API_URL` to the API origin if it is hosted elsewhere, and set `ASSISTANT_CORS_ORIGINS` to the exact frontend origin(s).
 
-Copy `.env.example` when needed:
+Set `GEMINI_API_KEY` in the Python API environment to enable Gemini responses. Without a key, the API uses built-in fallback replies. Keep provider keys server-side; never expose them in browser code or a `VITE_` variable.
 
-```bash
-cp .env.example .env
-```
+## Assistant behavior and limitations
 
-Available variables:
+The assistant answers basic questions, explains the sample menu, and can add a meal to a demo queue only after the user presses **Confirm queue request**. This queue is in memory and resets when the API restarts. The app currently has simulated sign-in and wallet UI: the assistant does not process payments, create production orders, notify cooks, check live inventory, or track deliveries. Add real authentication, persistent storage, live menu/inventory, payment integration, and operational safeguards before enabling real orders.
 
-- `GEMINI_API_KEY` — API key for Gemini AI features
-- `APP_URL` — Public URL of the hosted application
+For API setup and endpoint details, see [assistant/README.md](assistant/README.md).
 
-## Project Structure
-
-```text
-.
-├── public/          # Public static assets
-├── src/
-│   ├── assets/      # Images and local assets
-│   ├── components/  # React UI components
-│   ├── App.tsx      # Main application component
-│   ├── index.css    # Global styles
-│   ├── main.tsx     # React entry point
-│   └── types.ts     # Shared TypeScript types
-├── index.html
-├── package.json
-└── vite.config.ts
-```
-
-## Available Scripts
+## Available web scripts
 
 | Script | Description |
 | --- | --- |
@@ -96,10 +63,21 @@ Available variables:
 | `npm run build` | Create a production build |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run the TypeScript type checker |
-| `npm run clean` | Remove generated build/server files |
+
+## Project Structure
+
+```text
+.
+├── assistant/        # Python FastAPI assistant and setup notes
+├── public/           # Public static assets
+├── src/
+│   ├── components/   # React UI components, including AssistantChat
+│   ├── App.tsx       # Main application component
+│   └── types.ts      # Shared TypeScript types
+├── index.html
+└── package.json
+```
 
 ## License
 
-This repository is viewable for inspection only. Using, copying, modifying, distributing, or deploying the Materials requires prior written authorization and may require a paid license. See [LICENSE.md](LICENSE.md) for the full terms and how to apply.
-
-> A license notice states legal terms; it cannot technically prevent copying. GitHub's own service terms and applicable law may also permit certain technical processing or uses.
+This repository is viewable for inspection only. Using, copying, modifying, distributing, or deploying the Materials requires prior written authorization and may require a paid license. See [LICENSE.md](LICENSE.md) for the full terms.

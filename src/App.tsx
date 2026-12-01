@@ -1,8 +1,3 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroLoginSection } from './components/HeroLoginSection';
@@ -14,6 +9,7 @@ import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { StudentPortalView } from './components/StudentPortalView';
 import { ForgotPasswordModal } from './components/ForgotPasswordModal';
+import { AssistantChat } from './components/AssistantChat';
 import { UserProfile, MenuItem } from './types';
 
 export default function App() {
@@ -105,8 +101,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fcfbf7] text-[#17201c] selection:bg-emerald-200 selection:text-emerald-950">
-      
-      {/* Top Bar with subtle branding logo next to navigation links */}
       <Navbar
         user={user}
         onOpenLogin={handleOpenLogin}
@@ -114,7 +108,6 @@ export default function App() {
         onNavigateSection={handleNavigateSection}
       />
 
-      {/* Main Content Area */}
       <main className="flex-1">
         {activeView === 'portal' && user ? (
           <StudentPortalView
@@ -124,44 +117,31 @@ export default function App() {
           />
         ) : (
           <>
-            {/* Centerpiece Hero with Mascot above email input */}
             <HeroLoginSection
               onLoginSuccess={handleLoginSuccess}
               onOpenForgotPassword={() => setForgotPasswordOpen(true)}
               initialMode={loginHeroMode}
             />
-
-            {/* How It Works (Prepaid batch schedule) */}
             <HowItWorks />
-
-            {/* Daily Bowls & Taste of Home */}
             <DailyMenu onSelectMeal={handleSelectMeal} />
-
-            {/* Campus Batch Network (Khulna Pilot & beyond) */}
             <CampusHubs onJoinWaitlist={handleJoinWaitlist} />
-
-            {/* Student & Cook Reviews */}
             <Testimonials />
-
-            {/* Frequently Asked Questions */}
             <FAQ />
           </>
         )}
       </main>
 
-      {/* Minimalist Footer */}
       <Footer
         onNavigateSection={handleNavigateSection}
         onOpenLogin={handleOpenLogin}
       />
 
-      {/* Forgot Password Modal */}
       <ForgotPasswordModal
         isOpen={forgotPasswordOpen}
         onClose={() => setForgotPasswordOpen(false)}
         defaultEmail="shihabeliasapon@gmail.com"
       />
-
+      <AssistantChat />
     </div>
   );
 }
